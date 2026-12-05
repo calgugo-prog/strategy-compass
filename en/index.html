@@ -576,6 +576,11 @@ button.tc:hover{border-color:var(--uva)}
 .mod:hover{border-color:var(--uvaS);transform:translateY(-1px)}
 .modn{flex:none;width:36px;height:36px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:800}
 .mod b{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:18px}
+.modw{display:grid;gap:16px;align-items:center}
+.modart{max-width:340px;width:100%;margin:0 auto}
+@media(min-width:820px){.modw{grid-template-columns:minmax(260px,340px) 1fr}.modw .mods{grid-template-columns:1fr 1fr}}
+.duck g.hit>path:first-of-type{transition:fill-opacity .2s}
+.duck g.hit:hover>path:first-of-type,.duck g.hit:focus>path:first-of-type{fill-opacity:.34}
 </style>
 </head>
 <body>
