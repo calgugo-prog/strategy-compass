@@ -545,8 +545,8 @@ button.tc:hover{border-color:var(--uva)}
 #needdet,#wzres,.kph{scroll-margin-top:84px}
 
 /* v2: módulos de mercado y estrategia */
-@media(max-width:999px){.tdsk{display:none!important}.nav{grid-template-columns:repeat(6,minmax(0,1fr));width:min(620px,calc(100% - 16px))}.tab{font-size:12px;padding:6px 0;min-width:0}.tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}
-@media(max-width:400px){.tab{font-size:11px}.tab svg{width:20px;height:20px}}
+@media(max-width:999px){.tdsk{display:none!important}.nav{grid-template-columns:repeat(4,minmax(0,1fr));width:min(460px,calc(100% - 24px))}.tab{min-width:0}.tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}
+
 @media(min-width:1000px){.reqb{display:none!important}}
 .mtiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
 .mtile{display:grid;gap:2px;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit;transition:border-color .15s}
@@ -581,6 +581,9 @@ button.tc:hover{border-color:var(--uva)}
 @media(min-width:820px){.modw{grid-template-columns:minmax(260px,340px) 1fr}.modw .mods{grid-template-columns:1fr 1fr}}
 .duck g.hit>path:first-of-type{transition:fill-opacity .2s}
 .duck g.hit:hover>path:first-of-type,.duck g.hit:focus>path:first-of-type{fill-opacity:.34}
+.ib[aria-current=page]{background:var(--ink);color:var(--bg)}
+.brand{flex:none}@media(max-width:420px){#top{gap:6px}#top .ib{width:40px;height:40px;min-height:40px}}
+.grp{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}.grp a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;min-height:44px}.grp a[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 </head>
 <body>

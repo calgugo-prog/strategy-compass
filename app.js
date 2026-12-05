@@ -116,8 +116,8 @@ const tById=id=>DC.BTYPES.find(t=>t.id===id);
 const fwById=id=>DC.FW.find(f=>f.id===id);
 const bById=id=>DC.B.find(b=>b.id===id);
 /* ===== shell ===== */
-const TABS=[["inicio","home",x("Inicio","Home")],["benchmark","target","Benchmark"],["mercado","pie",x("Mercado","Market")],["entorno","globe",x("Entorno","Context")],["estrategia","flag",x("Estrategia","Strategy")],["biblioteca","book",x("Biblioteca","Library")],["solicitar","send",x("Solicitar","Request")]];
-const TABOF={inicio:"inicio",benchmark:"benchmark",resultados:"benchmark",ruta:"benchmark",tipos:"benchmark",mercado:"mercado",participacion:"mercado",tamano:"mercado",crecimiento:"mercado",atractivo:"mercado",portafolio:"mercado",entorno:"entorno",incertidumbre:"entorno",escenarios:"entorno",pestel:"entorno",porter:"entorno",foda:"entorno",estrategia:"estrategia",modelo:"estrategia",unitarios:"estrategia",posicion:"estrategia",opciones:"estrategia",plan:"estrategia",solicitar:"solicitar",guia:"solicitar",pedir:"solicitar",biblioteca:"biblioteca",sesgos:"biblioteca",fuentes:"biblioteca",porque:"biblioteca"};
+const TABS=[["inicio","home",x("Inicio","Home")],["benchmark","target","Benchmark"],["mercado","globe",x("Contexto","Context")],["estrategia","flag",x("Estrategia","Strategy")],["biblioteca","book",x("Biblioteca","Library")],["solicitar","send",x("Solicitar","Request")]];
+const TABOF={inicio:"inicio",benchmark:"benchmark",resultados:"benchmark",ruta:"benchmark",tipos:"benchmark",mercado:"mercado",participacion:"mercado",tamano:"mercado",crecimiento:"mercado",atractivo:"mercado",portafolio:"mercado",entorno:"mercado",incertidumbre:"mercado",escenarios:"mercado",pestel:"mercado",porter:"mercado",foda:"mercado",estrategia:"estrategia",modelo:"estrategia",unitarios:"estrategia",posicion:"estrategia",opciones:"estrategia",plan:"estrategia",solicitar:"solicitar",guia:"solicitar",pedir:"solicitar",biblioteca:"biblioteca",sesgos:"biblioteca",fuentes:"biblioteca",porque:"biblioteca"};
 const HUBS={
  benchmark:[["benchmark",x("Armar","Build")],["resultados",x("Resultados e informe","Results and report")],["tipos",x("Tipos","Types")],["ruta",x("Ruta","Route")]],
  mercado:[["mercado",x("Definición y panel","Definition and overview")],["participacion",x("Participación","Share")],["tamano",x("Tamaño","Size")],["crecimiento",x("Crecimiento","Growth")],["atractivo",x("Segmentos","Segments")],["portafolio",x("Portafolio BCG","BCG portfolio")]],
@@ -128,18 +128,19 @@ const HUBS={
 };
 const VIEWS={},AFTER={};
 function route(){const h=location.hash.slice(1).split("?")[0];return Object.hasOwn(VIEWS,h)?h:"inicio"}
-function hub(r){if(TABOF[r]==="estrategia")return flow(r);const h=HUBS[TABOF[r]];if(!h)return"";return `<nav class="seg" aria-label="${esc(x("Secciones","Sections"))}">${h.map(([k,n])=>`<a href="#${k}"${k===r?' aria-current="page"':""}>${esc(n)}</a>`).join("")}</nav>`}
+function hub(r){if(TABOF[r]==="estrategia")return flow(r);if(TABOF[r]==="mercado"){const g=HUBS.mercado.some(z=>z[0]===r)?"mercado":"entorno";return `<div class="grp" role="group" aria-label="${esc(x("Contexto","Context"))}">${[["mercado","pie",x("Mercado","Market")],["entorno","globe",x("Entorno y tendencias","Environment and trends")]].map(([k,i,n])=>`<a href="#${k}"${g===k?' aria-current="true"':""}>${ic(i,18)} ${esc(n)}</a>`).join("")}</div><nav class="seg" aria-label="${esc(x("Secciones","Sections"))}">${HUBS[g].map(([k,n])=>`<a href="#${k}"${k===r?' aria-current="page"':""}>${esc(n)}</a>`).join("")}</nav>`}const h=HUBS[TABOF[r]];if(!h)return"";return `<nav class="seg" aria-label="${esc(x("Secciones","Sections"))}">${h.map(([k,n])=>`<a href="#${k}"${k===r?' aria-current="page"':""}>${esc(n)}</a>`).join("")}</nav>`}
 const head=(r,t,s)=>`${hub(r)}<header class="stack" style="gap:8px"><h1>${t}</h1>${s?`<p class="muted" style="max-width:66ch;font-size:17px">${s}</p>`:""}</header>`;
 const GLOBE='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
 function shell(r){
  const ini=esc((S.name||"").trim().slice(0,1).toUpperCase()||"·");
  $("#top").innerHTML=`<a class="brand" href="#inicio" aria-label="${esc(x("Strategy Compass: volver al inicio","Strategy Compass: back to home"))}">${logo(32)}<span>Strategy Compass</span></a>
+ <a class="ib reqb" href="#biblioteca" aria-label="${esc(x("Biblioteca","Library"))}"${TABOF[route()]==="biblioteca"?' aria-current="page"':""}>${ic("book",20)}</a>
  <a class="ib reqb" href="#solicitar" aria-label="${esc(x("Solicitar un estudio","Request a study"))}">${ic("send",20)}</a>
  <button class="ib" data-act="search" aria-label="${esc(x("Buscar","Search"))}">${ic("search",20)}</button>
  <div class="lang" role="group" aria-label="${esc(x("Idioma","Language"))}"><span class="lgl" aria-hidden="true">${GLOBE}</span><button data-act="lang" data-v="es" aria-pressed="${LANG==="es"}" lang="es" aria-label="Español"><span class="ls">ES</span><span class="lf">Español</span></button><button data-act="lang" data-v="en" aria-pressed="${LANG==="en"}" lang="en" aria-label="English"><span class="ls">EN</span><span class="lf">English</span></button></div>
  <a class="av" href="#ajustes" aria-label="${esc(x("Perfil y ajustes","Profile and settings"))}">${ini}</a>`;
  const cur=TABOF[r]||"";
- $("#nav").innerHTML=TABS.map(([k,i,n])=>`<a class="tab${k==="solicitar"?" tdsk":""}" href="#${k}"${cur===k?' aria-current="page"':""}>${ic(i)}<span>${esc(n)}</span></a>`).join("")+`<a class="tab navcred" href="#acerca">${authorPic(28)}<span class="small">${esc(x("Hecha por","Made by"))} <b>${esc(author())}</b></span></a>`;
+ $("#nav").innerHTML=TABS.map(([k,i,n])=>`<a class="tab${k==="solicitar"||k==="biblioteca"?" tdsk":""}" href="#${k}"${cur===k?' aria-current="page"':""}>${ic(i)}<span>${esc(n)}</span></a>`).join("")+`<a class="tab navcred" href="#acerca">${authorPic(28)}<span class="small">${esc(x("Hecha por","Made by"))} <b>${esc(author())}</b></span></a>`;
 }
 let lastRoute="";
 function render(){
