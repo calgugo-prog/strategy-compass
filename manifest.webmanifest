@@ -1,0 +1,88 @@
+{
+ "id": "./",
+ "name": "Strategy Compass",
+ "short_name": "Strategy Compass",
+ "description": "Benchmarks competitivos, mercado, entorno y estrategia en una sola app. Creada por Carlos Gutiérrez.",
+ "lang": "es",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "orientation": "any",
+ "background_color": "#2A0A12",
+ "theme_color": "#2A0A12",
+ "categories": [
+  "productivity",
+  "education",
+  "business"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "screenshots/home.png",
+   "sizes": "780x1688",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Inicio"
+  },
+  {
+   "src": "screenshots/plan.png",
+   "sizes": "780x1688",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Plan en una página"
+  },
+  {
+   "src": "screenshots/wide.png",
+   "sizes": "1280x800",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "Strategy Compass en computadora"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Nuevo benchmark",
+   "url": "./#benchmark",
+   "icons": [
+    {
+     "src": "icons/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Plan estratégico",
+   "url": "./#plan",
+   "icons": [
+    {
+     "src": "icons/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}
