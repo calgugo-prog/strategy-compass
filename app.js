@@ -219,7 +219,7 @@ function compassArt(sel,interactive=true){
  M.forEach(([k,a,n,r,ico])=>{const c=MODC[k];
   if(bench&&k==="comp"){const ST=Object.keys(DC.STEPS);ST.forEach((s,j)=>{const a0=a-40+j*80/3+1.5,a1=a-40+(j+1)*80/3-1.5,pv=PR.steps[s],on=sel===s;
     W+=`<g${interactive?` class="hit" data-act="step" data-v="${s}"`:""}><title>${esc(DC.STEPS[s].n)}</title><path d="${wedge(R1,R2,a0,a1)}" fill="${c[1]}" fill-opacity=".16" stroke="${on?"#2A0A12":"#fff"}" stroke-width="${on?3:2}"/>${pv?`<path d="${wedge(R1,R1+(R2-R1)*pv,a0,a1)}" fill="url(#${i}${k})"/>`:""}${(()=>{const [lx,ly]=pt(75,(a0+a1)/2);return `<text x="${lx}" y="${ly+5}" text-anchor="middle" font-size="15" font-weight="800" fill="${pv>=.5?"#fff":"#5A0A1A"}">${j+1}</text>`})()}</g>`});return}
-  const pv=PR[k];W+=`<g${interactive?` class="hit" data-act="artgo" data-v="${r}"`:""}><title>${esc(n)} · ${pc(pv)}</title><path d="${wedge(R1,R2,a-41,a+41)}" fill="${c[1]}" fill-opacity=".16" stroke="#fff" stroke-width="2"/>${pv?`<path d="${wedge(R1,R1+(R2-R1)*pv,a-41,a+41)}" fill="url(#${i}${k})"/>`:""}${lbl(a,ico,interactive&&pv>0?pc(pv):"",interactive&&pv>=.62)}</g>`});
+  const pv=PR[k];W+=`<g${interactive?` class="hit" data-act="artgo" data-v="${r}"`:""}><title>${esc(n)} · ${pc(pv)}</title><path d="${wedge(R1,R2,a-41,a+41)}" fill="${c[1]}" fill-opacity=".16" stroke="#fff" stroke-width="2"/>${pv?`<path d="${wedge(R1,R1+(R2-R1)*pv,a-41,a+41)}" fill="url(#${i}${k})"/>`:""}${lbl(a,ico,"",false)}</g>`});
  const ticks=Array.from({length:32},(_,k)=>{const a=k*11.25,[x1,y1]=pt(112,a),[x2,y2]=pt(k%8===0?103:k%2===0?106:108,a);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#7A0F24" stroke-width="${k%8===0?2.4:1.3}" stroke-linecap="round" opacity=".7"/>`}).join("");
  const card=[["N",0],["E",90],["S",180],[x("O","W"),270]].map(([t,a])=>{const [lx,ly]=pt(121,a);return `<text x="${lx}" y="${ly+4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="#FFE3DA" font-family="Inter Tight,Inter,sans-serif">${t}</text>`}).join("");
  const flip=ta===90;const kt=`translate(${cx} ${cy+4}) scale(${flip?-.62:.62} .62) translate(-51 -56)`;
@@ -243,7 +243,7 @@ ${W}
 <path d="${wedge(103.5,107.5,ta-41,ta+41)}" fill="url(#${i}gold)"/>
 <circle cx="${cx}" cy="${cy}" r="${R1-3}" fill="url(#${i}face)" stroke="#E9C6BB" stroke-width="2"/>
 <ellipse cx="${cx}" cy="${cy+31}" rx="24" ry="5" fill="#5A0A1A" opacity=".25" filter="url(#${i}f)"/>
-<g transform="${kt}">${knight(i+"kn","#7A0F24")}</g>
+<g transform="${kt}"><g class="scknight">${knight(i+"kn","#7A0F24")}</g></g>
 <ellipse cx="${cx-40}" cy="${cy-78}" rx="46" ry="12" transform="rotate(-28 ${cx-40} ${cy-78})" fill="#fff" opacity=".35" filter="url(#${i}f)"/>
 </svg>`}
 
