@@ -641,6 +641,15 @@ details.opt>summary{flex-wrap:wrap;column-gap:8px;row-gap:0;padding:8px 0}
 .cchip>svg{flex:none;color:var(--mute)}
 @media(max-width:600px){.bmart{max-width:150px}.acch{padding:12px 14px;gap:12px}#st1 .need{padding:14px}#st1 .need .small{font-size:13px}.accb{padding:16px 14px}.aedit{padding:6px 10px}}
 @media(prefers-reduced-motion:no-preference){.scknight{transform-box:fill-box;transform-origin:50% 100%;animation:skn 3.4s ease-in-out infinite}}@keyframes skn{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-5px) rotate(-5deg)}55%{transform:translateY(-1px) rotate(2deg)}75%{transform:translateY(-3px) rotate(-1deg)}}
+
+/* flechas de carrusel: siempre dentro de la pantalla, contrastadas y centradas */
+.carb{width:40px;height:40px;padding:0;margin:0;border:0;display:flex;align-items:center;justify-content:center;line-height:0;background:var(--ink);color:var(--bg);box-shadow:0 6px 18px rgb(0 0 0/.28);-webkit-tap-highlight-color:transparent}
+.carb svg{display:block;flex:none}
+.carb:hover{border:0;filter:brightness(1.15)}
+.carb:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.carb.prev{left:6px}.carb.next{right:6px}
+.cw-seg .carb{width:34px;height:34px}.cw-seg .carb svg{width:17px;height:17px}.cw-seg .carb.prev{left:4px}.cw-seg .carb.next{right:4px}
+.carw.fl::before,.carw.fr::after{width:56px}
 </style>
 </head>
 <body>
