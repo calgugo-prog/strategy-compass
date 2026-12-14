@@ -1,3 +1,123 @@
+"use strict";
+/* ===== Compass · apariencia y accesibilidad (común a las cuatro apps) ===== */
+(function(){
+if(window.CA11Y)return;
+var KEY="compass-a11y";
+var DEF={th:"auto",fs:"100",ft:"std",sp:0,hc:0,cb:0,ul:0,mo:"auto"};
+var P={};
+function load(){var o={};try{o=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
+ P={};for(var k in DEF)P[k]=o[k]!==undefined?o[k]:DEF[k];
+ if(["auto","light","dark"].indexOf(P.th)<0)P.th="auto";
+ if(["100","115","130","150"].indexOf(String(P.fs))<0)P.fs="100";P.fs=String(P.fs);
+ if(["std","leg"].indexOf(P.ft)<0)P.ft="std";
+ if(["auto","reduce"].indexOf(P.mo)<0)P.mo="auto";
+ ["sp","hc","cb","ul"].forEach(function(k){P[k]=P[k]?1:0})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+
+var CSS=[
+/* botón de perfil: avatar + engrane */
+".av{position:relative;overflow:visible}",
+".av .avp{width:22px;height:22px;display:block}",
+".av .avi{font-size:18px;line-height:1}",
+".av .avg{position:absolute;right:-3px;bottom:-3px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}",
+".av .avg svg{width:14px;height:14px;display:block}",
+"@media (hover:hover){.av:hover .avg svg{transform:rotate(60deg);transition:transform .35s ease}}",
+/* tamaño de texto */
+"html[data-fs='115'] #view,html[data-fs='115'] #layer{zoom:1.15}html[data-fs='130'] #view,html[data-fs='130'] #layer{zoom:1.3}html[data-fs='150'] #view,html[data-fs='150'] #layer{zoom:1.5}",
+/* tipografía de alta legibilidad */
+"html[data-ft=leg] body,html[data-ft=leg] body *:not(svg):not(svg *):not(code):not(pre){font-family:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',Verdana,Tahoma,system-ui,sans-serif!important}",
+/* más espacio de lectura (WCAG 1.4.12) */
+"html[data-sp] body{letter-spacing:.03em;word-spacing:.12em}",
+"html[data-sp] p,html[data-sp] li,html[data-sp] label,html[data-sp] .small,html[data-sp] .xs,html[data-sp] td{line-height:1.75!important}",
+"html[data-sp] p{margin-bottom:.35em}",
+/* contraste alto */
+"html[data-hc]{--mute:light-dark(#1f1f1f,#ececec);--line:light-dark(#5c5c5c,#a8a8a8);--surf:light-dark(#ebebeb,#1a1a1a);--surf2:light-dark(#d6d6d6,#2e2e2e)}",
+"html[data-hc] .card,html[data-hc] .btn,html[data-hc] input,html[data-hc] select,html[data-hc] textarea{border-color:var(--line)!important}",
+"html[data-hc] :focus-visible{outline:3px solid var(--ink)!important;outline-offset:3px!important}",
+/* colores seguros para daltonismo (paleta Okabe-Ito): verde→azul, rojo→bermellón */
+"html[data-cb]{--emer:#0072B2;--emerT:light-dark(#005C91,#56B4E9);--emerf:light-dark(#DDEBF6,#0B2233);--coral:#D55E00;--coralT:light-dark(#A84A00,#FF9A52);--coralf:light-dark(#FBE7D9,#331805);--berry:#D55E00;--berryT:light-dark(#A84A00,#FF9A52);--berryf:light-dark(#FBE7D9,#331805)}",
+/* subrayar enlaces */
+"html[data-ul] main a:not(.btn):not(.tab):not(.av):not([role=button]),html[data-ul] p a,html[data-ul] li a{text-decoration:underline!important;text-underline-offset:3px}",
+/* reducir movimiento */
+"html[data-mo=reduce] *,html[data-mo=reduce] *::before,html[data-mo=reduce] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}",
+/* panel de ajustes */
+".ca-sec{display:grid;gap:18px}",
+".ca-sec h3{margin:0}",
+".ca-g{display:grid;gap:8px}",
+".ca-g>b{font-size:15px}",
+".ca-seg{display:flex;flex-wrap:wrap;gap:6px;background:var(--surf);border-radius:999px;padding:4px;width:max-content;max-width:100%}",
+".ca-seg button{border:0;background:transparent;color:var(--ink);font:inherit;font-weight:600;font-size:14px;padding:9px 16px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:40px}",
+".ca-seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}",
+".ca-seg button svg{width:16px;height:16px}",
+".ca-fs button{min-width:52px;justify-content:center}",
+".ca-tg{display:grid;gap:8px}",
+".ca-sw{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;font:inherit;cursor:pointer}",
+".ca-sw .tx{flex:1;display:grid;gap:2px}.ca-sw .tx b{font-size:15px}.ca-sw .tx span{font-size:13px;color:var(--mute)}",
+".ca-sw .kn{width:46px;height:28px;border-radius:999px;background:var(--surf2);position:relative;flex:none;transition:background .2s}",
+".ca-sw .kn::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--bg);box-shadow:0 1px 3px rgb(0 0 0/.3);transition:left .2s}",
+".ca-sw[aria-checked=true] .kn{background:var(--ink)}.ca-sw[aria-checked=true] .kn::after{left:21px}",
+".ca-note{font-size:13px;color:var(--mute);margin:0}",
+".ca-rs{justify-self:start;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}",
+"@media(min-width:760px){.ca-tg{grid-template-columns:1fr 1fr}}"
+].join("\n");
+
+function css(){if(document.getElementById("ca11y-css"))return;var s=document.createElement("style");s.id="ca11y-css";s.textContent=CSS;(document.head||document.documentElement).appendChild(s)}
+function font(){if(P.ft!=="leg"||document.getElementById("ca11y-font"))return;try{var l=document.createElement("link");l.id="ca11y-font";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap";document.head.appendChild(l)}catch(e){}}
+function apply(){var h=document.documentElement;
+ if(P.th==="auto")h.removeAttribute("data-theme");else h.setAttribute("data-theme",P.th);
+ if(P.fs==="100")h.removeAttribute("data-fs");else h.setAttribute("data-fs",P.fs);
+ h.setAttribute("data-ft",P.ft);
+ ["sp","hc","cb","ul"].forEach(function(k){if(P[k])h.setAttribute("data-"+k,"1");else h.removeAttribute("data-"+k)});
+ if(P.mo==="reduce")h.setAttribute("data-mo","reduce");else h.removeAttribute("data-mo");
+ font();
+ var m=document.querySelector('meta[name="theme-color"]');if(m&&P.th!=="auto"){m.setAttribute("content",P.th==="dark"?"#000000":"#ffffff")}}
+
+var IC={
+ person:'<svg class="avp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+ gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+ auto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>',
+ sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+ moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+};
+function e(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+function av(name){var n=String(name||"").trim();var ini=n?n.slice(0,1).toUpperCase():"";
+ return (ini?'<span class="avi">'+e(ini)+'</span>':IC.person)+'<span class="avg">'+IC.gear+'</span>'}
+
+function section(lang){var en=String(lang||document.documentElement.lang||"es").slice(0,2)==="en";var t=function(a,b){return en?b:a};
+ var seg=function(k,opts,cls){return '<div class="ca-seg'+(cls?" "+cls:"")+'" role="group">'+opts.map(function(o){return '<button type="button" data-a11y="'+k+'" data-v="'+o[0]+'" aria-pressed="'+(String(P[k])===String(o[0]))+'"'+(o[3]?' aria-label="'+e(o[3])+'"':'')+(o[4]?' style="'+o[4]+'"':'')+'>'+(o[2]||"")+e(o[1])+'</button>'}).join("")+'</div>'};
+ var sw=function(k,a,b,on,off){var v=on!==undefined?P[k]===on:!!P[k];return '<button type="button" class="ca-sw" role="switch" data-a11y="'+k+'" data-on="'+(on||1)+'" data-off="'+(off||0)+'" aria-checked="'+v+'"><span class="tx"><b>'+e(a)+'</b><span>'+e(b)+'</span></span><span class="kn" aria-hidden="true"></span></button>'};
+ var site=!!document.documentElement.dataset.site;
+ return '<section class="card stack ca-sec" id="apariencia" aria-labelledby="ca-h"><h3 id="ca-h">'+e(t("Apariencia y accesibilidad","Appearance and accessibility"))+'</h3>'+
+ '<div class="ca-g"><b>'+e(t("Tema","Theme"))+'</b>'+seg("th",[["auto",t("Automático","Automatic"),IC.auto],["light",t("Claro","Light"),IC.sun],["dark",t("Noche","Dark"),IC.moon]])+'<p class="ca-note">'+e(t("Automático sigue la configuración de tu dispositivo.","Automatic follows your device setting."))+'</p></div>'+
+ '<div class="ca-g"><b>'+e(t("Tamaño del texto","Text size"))+'</b>'+seg("fs",[["100","A","",t("Normal","Normal"),"font-size:14px"],["115","A","",t("Grande","Large"),"font-size:16px"],["130","A","",t("Más grande","Larger"),"font-size:19px"],["150","A","",t("Muy grande","Extra large"),"font-size:22px"]],"ca-fs")+'</div>'+
+ '<div class="ca-g"><b>'+e(t("Tipografía","Typeface"))+'</b>'+seg("ft",[["std",t("Estándar","Standard")],["leg",t("Alta legibilidad","High legibility"),"",null,"font-family:\'Atkinson Hyperlegible Next\',Verdana,sans-serif"]])+'<p class="ca-note">'+e(t("Alta legibilidad usa letras más fáciles de distinguir (como I, l y 1), pensadas para baja visión y dislexia.","High legibility uses letters that are easier to tell apart (like I, l and 1), designed for low vision and dyslexia."))+'</p></div>'+
+ '<div class="ca-tg">'+
+  sw("sp",t("Más espacio para leer","More reading space"),t("Separa letras, palabras y líneas.","Spaces out letters, words and lines."))+
+  sw("hc",t("Contraste alto","High contrast"),t("Textos y bordes más marcados.","Stronger text and borders."))+
+  sw("cb",t("Colores para daltonismo","Color-blind friendly colors"),t("Cambia verde y rojo por azul y naranja.","Swaps green and red for blue and orange."))+
+  sw("ul",t("Subrayar enlaces","Underline links"),t("Distingue los enlaces sin depender del color.","Tells links apart without relying on color."))+
+  sw("mo",t("Reducir movimiento","Reduce motion"),t("Detiene animaciones y transiciones.","Stops animations and transitions."),"reduce","auto")+
+ '</div>'+
+ '<p class="ca-note">'+e(site?t("Se guarda en este navegador y se aplica a las cuatro apps Compass.","Saved in this browser and applied to all four Compass apps."):t("Se guarda en este navegador.","Saved in this browser."))+'</p>'+
+ '<button type="button" class="ca-rs" data-a11y="reset">'+e(t("Restablecer","Reset"))+'</button></section>'}
+
+function sync(){var root=document.getElementById("apariencia");if(!root)return;
+ root.querySelectorAll("[data-a11y]").forEach(function(b){var k=b.getAttribute("data-a11y");if(k==="reset")return;
+  if(b.getAttribute("role")==="switch"){var on=b.getAttribute("data-on");b.setAttribute("aria-checked",String(String(P[k])===String(on)))}
+  else b.setAttribute("aria-pressed",String(String(P[k])===b.getAttribute("data-v")))})}
+
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-a11y]");if(!b)return;ev.preventDefault();ev.stopPropagation();
+ var k=b.getAttribute("data-a11y");
+ if(k==="reset"){P=JSON.parse(JSON.stringify(DEF))}
+ else if(b.getAttribute("role")==="switch"){var on=b.getAttribute("data-on"),off=b.getAttribute("data-off");var cur=String(P[k])===String(on);var nv=cur?off:on;P[k]=(k==="mo")?nv:+nv}
+ else P[k]=b.getAttribute("data-v");
+ save();apply();sync()},true);
+window.addEventListener("storage",function(ev){if(ev.key===KEY){load();apply();sync()}});
+
+load();css();apply();
+window.CA11Y={av:av,section:section,prefs:function(){return JSON.parse(JSON.stringify(P))}};
+})();
 "use strict";{
 /* ===== Strategy Compass · núcleo ===== */
 const LANG=String(DC.LOCALE).startsWith("en")?"en":"es";
@@ -139,7 +259,7 @@ function shell(r){
  <a class="ib reqb" href="#solicitar" aria-label="${esc(x("Solicitar un estudio","Request a study"))}">${ic("send",20)}</a>
  <button class="ib" data-act="search" aria-label="${esc(x("Buscar","Search"))}">${ic("search",20)}</button>
  <div class="lang" role="group" aria-label="${esc(x("Idioma","Language"))}"><span class="lgl" aria-hidden="true">${GLOBE}</span><button data-act="lang" data-v="es" aria-pressed="${LANG==="es"}" lang="es" aria-label="Español"><span class="ls">ES</span><span class="lf">Español</span></button><button data-act="lang" data-v="en" aria-pressed="${LANG==="en"}" lang="en" aria-label="English"><span class="ls">EN</span><span class="lf">English</span></button></div>
- <a class="av" href="#ajustes" aria-label="${esc(x("Perfil y ajustes","Profile and settings"))}">${ini}</a>`;
+ <a class="av" href="#ajustes" aria-label="${esc(x("Perfil y ajustes","Profile and settings"))}" title="${esc(x("Perfil y ajustes","Profile and settings"))}">${CA11Y.av(S.name)}</a>`;
  const cur=TABOF[r]||"";
  $("#nav").innerHTML=TABS.map(([k,i,n])=>`<a class="tab${k==="solicitar"||k==="biblioteca"?" tdsk":""}" href="#${k}"${cur===k?' aria-current="page"':""}>${ic(i)}<span>${esc(n)}</span></a>`).join("")+`<a class="tab navcred" href="#acerca">${authorPic(28)}<span class="small">${esc(x("Hecha por","Made by"))} <b>${esc(author())}</b></span></a>`;
 }
@@ -752,7 +872,7 @@ VIEWS.porque=function(){return `${head("porque",x("Por qué Strategy Compass","W
  <section class="g g-offer stack"><h2>${esc(x("Propuesta de valor","Value proposition"))}</h2><p class="gm" style="font-size:18px">${esc(x("Para líderes y equipos que necesitan decidir hacia dónde ir, Strategy Compass une competencia, mercado, entorno y modelo de negocio en un solo recorrido: del benchmark en 3 pasos a las elecciones estratégicas y un plan en una página listo para presentar. Gratis, en español e inglés y con el rigor de un investigador.","For leaders and teams who need to decide where to go, Strategy Compass brings competition, market, environment and business model into a single journey: from a 3-step benchmark to strategic choices and a one-page plan ready to present. Free, in Spanish and English, with a researcher's rigor."))}</p><div class="row"><a class="btn" href="#benchmark">${esc(x("Probar ahora","Try it now"))} ${ic("arrow",18)}</a></div></section>`};
 VIEWS.acerca=function(){const A=DC.AUTHOR;return `${head("acerca",x("Acerca de Strategy Compass","About Strategy Compass"),"")}<section class="card stack l"><div class="row nw" style="gap:16px">${authorPic(84)}<div class="stack" style="gap:4px"><h2>${esc(A.name)}</h2><p class="muted">${esc(A.role)}</p></div></div><p>${esc(A.bio)}</p><div class="row">${liLink("btn pri","LinkedIn")}<a class="btn" href="${esc(A.portfolio)}" target="_blank" rel="noopener noreferrer">${esc(x("Portafolio","Portfolio"))}</a><a class="btn" href="#pedir">${esc(x("Pedir propuesta","Request a proposal"))}</a></div></section>${familyStrip()}<p class="small muted">${esc(x("Versión","Version"))} ${esc(DC.VERSION)}. ${esc(x("Guía práctica; no sustituye asesoría legal o financiera para casos específicos.","A practical guide; it doesn't replace legal or financial advice for specific cases."))}</p>`};
 VIEWS.ajustes=function(){const site=document.documentElement.dataset.site,base=document.documentElement.dataset.base||"./";return `${head("ajustes",x("Perfil y ajustes","Profile and settings"),"")}
- <section class="card stack"><label>${esc(x("Tu nombre","Your name"))}<input data-bind="name" maxlength="40" value="${esc(S.name)}"></label><div class="stack" style="gap:8px"><b>${esc(x("Tu perfil","Your profile"))}</b>${pathPicker()}</div></section>
+ <section class="card stack"><label>${esc(x("Tu nombre","Your name"))}<input data-bind="name" maxlength="40" value="${esc(S.name)}"></label><div class="stack" style="gap:8px"><b>${esc(x("Tu perfil","Your profile"))}</b>${pathPicker()}</div></section>${window.CA11Y?CA11Y.section(LANG):""}
  <section class="card stack"><h3>${esc(x("Dónde se guarda","Where it's saved"))}</h3><p class="small">${esc(CL.mode==="cloud"?x("En tu cuenta: te sigue entre dispositivos. Solo tú lo ves.","In your account: it follows you across devices. Only you see it."):x("En este dispositivo (navegador).","On this device (browser)."))}</p><div class="row"><button class="btn" data-act="export">${ic("dl",18)} ${esc(x("Exportar mis datos","Export my data"))}</button><button class="btn" data-act="wipe">${esc(x("Borrar todo","Delete everything"))}</button></div></section>
  <section class="card stack" id="instalar"><h3>${esc(x("Instalar o descargar","Install or download"))}</h3>${site?`<ol class="ga-st small"><li><span>${esc(x("Computadora (Chrome o Edge): toca el ícono de instalar en la barra de direcciones.","Computer (Chrome or Edge): click the install icon in the address bar."))}</span></li><li><span>${esc(x("iPhone: abre en Safari, toca Compartir y luego «Agregar a inicio».","iPhone: open in Safari, tap Share, then «Add to Home Screen»."))}</span></li><li><span>${esc(x("Android: menú de Chrome, «Instalar app».","Android: Chrome menu, «Install app»."))}</span></li></ol><a class="btn" href="${base}download/Strategy-Compass.zip" download>${ic("dl",18)} ${esc(x("Descargar para usar sin internet","Download to use offline"))}</a>`:`<a class="btn" href="https://calgugo-prog.github.io/strategy-compass/${LANG==="en"?"en/":""}" target="_blank" rel="noopener noreferrer">${ic("link",18)} ${esc(x("Abrir la versión web","Open the web version"))}</a>`}</section>
  ${CL.owner?`<a class="g g-ink row nw" href="#admin" style="text-decoration:none;gap:14px"><span style="flex:1"><b>${esc(x("Solicitudes recibidas","Requests received"))}</b></span>${ic("arrow")}</a>`:""}<a class="btn" href="#acerca">${esc(x("Acerca de la app","About the app"))}</a>`};
