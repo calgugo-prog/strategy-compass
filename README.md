@@ -38,4 +38,6 @@ Norte de la brújula Compass / North of the Compass family: [Research Compass](h
 
 Creada por / Created by **Carlos Gutiérrez** · Research & Strategy Lead · [LinkedIn](https://www.linkedin.com/in/calgugo/)
 
+**Contacto / Contact:** meridianom24@gmail.com · [Compass by Meridiano 24](https://calgugo-prog.github.io/meridiano24/)
+
 © 2026 Carlos Gutiérrez. Todos los derechos reservados. / All rights reserved.
